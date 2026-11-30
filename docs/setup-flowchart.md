@@ -147,7 +147,7 @@ bb --version       # should print a version
 
 ## 6. Start the REPL
 
-If you're not in Codespaces, get this template: click **Use this template** on GitHub, or clone it. Then open the folder in your editor.
+If you're not in Codespaces, get this template: click [**Use this template**](https://github.com/lambduhh/clojure-template-aoc/generate) on [lambduhh/clojure-template-aoc](https://github.com/lambduhh/clojure-template-aoc), or clone it. Then open the folder in your editor.
 
 - **In Calva:** open the Command Palette and run **Calva: Start a Project REPL and Connect (aka Jack-In)**. Choose `deps.edn`. Calva then asks you to "Pick any aliases to launch with": leave them all unticked and press <kbd>Enter</kbd>. Some aliases, such as `:test`, start another program, like the test runner, instead of a REPL ([Calva's Jack-in docs](https://calva.io/connect/)). Calva remembers what you pick for next time.
 - **In a terminal:** run `bb repl`, then use your editor's "connect to a running REPL" command.
