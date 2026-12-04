@@ -1,6 +1,21 @@
-{:tasks
+{;; bb/ holds code that runs only in babashka (bb auth, bb get); it is not
+ ;; on the JVM classpath in deps.edn.
+ :paths ["bb"]
+ :tasks
  {test    {:doc  "Run all tests"
            :task (clojure "-X:test")}
+  auth    {:doc      "Save your Advent of Code session cookie for bb get, e.g. bb auth --year 2026"
+           :requires ([elf.input :as input])
+           :task     (input/auth-task *command-line-args*)}
+  get     {:doc      "Download a day's puzzle input into inputs/dayNN.txt, e.g. bb get 1"
+           :requires ([elf.input :as input])
+           :task     (input/get-task *command-line-args*)}
+  test-bb {:doc         "Test the babashka code in bb/ (no network)"
+           :extra-paths ["bb-test"]
+           :requires    ([clojure.test :as t]
+                         [elf.input-test])
+           :task        (let [{:keys [fail error]} (t/run-tests 'elf.input-test)]
+                          (when (pos? (+ fail error)) (System/exit 1)))}
   lint    {:doc  "Lint src/ and test/ with clj-kondo and Splint"
            :task (do (clojure "-M:lint")
                      (clojure "-M:splint"))}

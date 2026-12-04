@@ -14,3 +14,6 @@ target/
 
 # Working notes (plans, handoffs): local history, never committed.
 notes/
+
+# Advent of Code session cookie saved by `bb auth`. It logs in as you.
+auth.edn

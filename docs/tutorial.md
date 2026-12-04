@@ -183,7 +183,12 @@ That red → green loop is how every day goes: paste the example, write the expe
 
 ## 5. Use your real puzzle input
 
-When a real puzzle comes out, say Day 1, run `bb new-day 1` and follow the same loop. Once the example test passes, run your code on your own input. Save it as `inputs/day01.txt` and evaluate this in `src/aoc/day01.clj`:
+When a real puzzle comes out, say Day 1, run `bb new-day 1` and follow the same loop. Once the example test passes, run your code on your own input. You can get your input into `inputs/day01.txt` in either of two ways:
+
+- **Copy and paste.** Open the puzzle's input link (at the bottom of the puzzle page), copy all of it, and save it as `inputs/day01.txt`.
+- **Download it with `bb get 1`.** This needs your Advent of Code session cookie. Run `bb auth` once and paste the cookie when asked. The README's [Downloading inputs](../README.md#downloading-inputs) section shows where to find the cookie and how it's kept safe.
+
+Then evaluate this in `src/aoc/day01.clj`:
 
 ```clojure
 (part-1 (input/slurp-day 1))

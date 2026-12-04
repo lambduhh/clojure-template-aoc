@@ -19,7 +19,7 @@ Or skip installing: open the repo in a [devcontainer or GitHub Codespace](#devco
 
 ## Commands
 
-Run from the repo root. Most `bb` tasks have a plain `clojure` equivalent; `bb sins` and `bb new-day` don't.
+Run from the repo root. Most `bb` tasks have a plain `clojure` equivalent; `bb sins`, `bb new-day`, `bb auth`, `bb get` and `bb test-bb` don't.
 
 | Command | Equivalent | What it does |
 |---|---|---|
@@ -28,6 +28,9 @@ Run from the repo root. Most `bb` tasks have a plain `clojure` equivalent; `bb s
 | `bb lint` | `clojure -M:lint` and `clojure -M:splint` | Lint `src/` and `test/` with clj-kondo and Splint |
 | `bb sins` | | Check the lint config still catches each sin in `lint-fixtures/` (see [Code review](#code-review)) |
 | `bb new-day 1` | | Create `src/aoc/day01.clj` and a test that fails until you fill in the example's answer |
+| `bb auth` | | Save your Advent of Code session cookie so `bb get` can download inputs (see [Downloading inputs](#downloading-inputs)) |
+| `bb get 1` | | Download day 1's input into `inputs/day01.txt`. Without a day, during December 1–25, it gets today's |
+| `bb test-bb` | | Test the babashka code in `bb/`, without using the network |
 | `bb tasks` | | List the `bb` tasks |
 
 Other commands:
@@ -78,6 +81,7 @@ Aliases combine, e.g. `clojure -M:portal:clerk:nrepl`.
 ```
 deps.edn               dependencies and aliases
 bb.edn                 babashka tasks
+bb/, bb-test/          code that runs only in babashka (bb auth, bb get) and its tests
 docs/                  the setup flowchart and the tutorial
 inputs/                your puzzle inputs (git-ignored; see below)
 src/aoc/input.clj      reads inputs/dayNN.txt
@@ -97,7 +101,31 @@ AGENTS.md              symlink to ai/AGENTS.md, so agents find it
 
 Save each day's input as `inputs/dayNN.txt`, e.g. `inputs/day01.txt`. Read it with `(aoc.input/slurp-day 1)`.
 
+You can copy each input from the puzzle page, or let `bb get` download it (see below).
+
 `inputs/` is git-ignored except for `.gitkeep`. Advent of Code asks that repositories not include puzzle text or inputs ([FAQ](https://adventofcode.com/2026/about)).
+
+### Downloading inputs
+
+Each person's puzzle input is different, so downloading it needs your Advent of Code login. Advent of Code keeps that login in a browser cookie called `session`.
+
+1. Log in at [adventofcode.com](https://adventofcode.com). Open your browser's developer tools, find the cookies for adventofcode.com, and copy the value of `session`.
+2. Run `bb auth` and paste the value when asked. It's saved for the current year; use `bb auth --year 2025` for another year.
+3. Run `bb get 1` to save day 1's input as `inputs/day01.txt`. Add `--year 2025` for an earlier year.
+
+`bb get` only downloads a day once. If `inputs/dayNN.txt` exists it does nothing, so it won't send Advent of Code repeated requests.
+
+In a Codespace, you can set an `AOC_SESSION` [Codespaces secret](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-your-account-specific-secrets-for-github-codespaces) instead of running `bb auth`. `bb get` uses `AOC_SESSION` first when it's set.
+
+The code is in [`bb/elf/input.clj`](bb/elf/input.clj). It's adapted from [aoc-clj-elf](https://github.com/jjcomer/aoc-clj-elf) by jjcomer (Unlicense).
+
+**Security.** The session cookie can do anything you can do on adventofcode.com while logged in. Treat it like a password.
+
+- `bb auth` reads it from a prompt that doesn't echo, not from a command-line argument, so it stays out of your shell history.
+- It's saved in `auth.edn`, which is git-ignored and readable only by you (mode `0600` on macOS and Linux). Don't commit it or paste it anywhere.
+- `bb get` checks TLS certificates. Upstream aoc-clj-elf turns that check off; this copy doesn't.
+- `bb get` only sends values that are legal in a cookie, so a pasted value can't add other headers to the request.
+- `bb get` only saves a successful response. If the session has expired, it tells you and saves nothing.
 
 ## Devcontainer
 
